@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzasVanilla | Dashboard</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header style="margin-bottom: 2rem;">
+            <h1>Finanzas<span style="color: var(--color-brand)">Vanilla</span></h1>
+            <p style="color: var(--text-muted)" id="current-date-view">Gestión de Privacidad Absoluta</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="metrics-strip full-width-md">
+                <div class="card metric-box">
+                    <span style="color:var(--text-muted); font-size:0.875rem;">Saldo Inicial</span>
+                    <span class="metric-val" id="m-initial">$0.00</span>
+                </div>
+                <div class="card metric-box">
+                    <span style="color:var(--text-muted); font-size:0.875rem;">Ingresos Extras</span>
+                    <span class="metric-val plus" id="m-income">+$0.00</span>
+                </div>
+                <div class="card metric-box">
+                    <span style="color:var(--text-muted); font-size:0.875rem;">Gastos Totales</span>
+                    <span class="metric-val minus" id="m-expenses">-$0.00</span>
+                </div>
+                <div class="card metric-box">
+                    <span style="color:var(--text-muted); font-size:0.875rem;">Disponible</span>
+                    <span class="metric-val" id="m-available">$0.00</span>
+                </div>
+            </section>
+
+            <section class="full-width-md card" id="burn-rate-banner" style="border-left: 4px solid var(--color-warning); display:none;">
+                <p id="burn-rate-text" style="font-weight:500;"></p>
+            </section>
+
+            <section class="card">
+                <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">Nueva Transacción</h2>
+                <form id="tx-form">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select class="form-control" id="tx-type" required>
+                            <option value="gasto">Gasto (-)</option>
+                            <option value="ingreso">Ingreso (+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monto</label>
+                        <input type="number" class="form-control" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select class="form-control" id="tx-category" required>
+                            <option value="Alimentación">Alimentación</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Vivienda">Vivienda</option>
+                            <option value="Ocio">Ocio</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <input type="text" class="form-control" id="tx-desc" placeholder="Ej. Supermercado" required>
+                    </div>
+                    <button type="submit" class="btn">Registrar Transacción</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.25rem;">Movimientos</h2>
+                    <select id="filter-category" class="form-control" style="width: auto; padding: 0.25rem 0.5rem;">
+                        <option value="all">Todas</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Vivienda">Vivienda</option>
+                        <option value="Ocio">Ocio</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; margin-bottom: 1rem;" id="chart-container">
+                    </div>
+
+                <div id="tx-list" style="max-height: 300px; overflow-y: auto;">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-initial" class="modal-overlay hidden">
+        <div class="card" style="max-width: 450px; width: 90%;">
+            <h2 style="margin-bottom: 0.5rem;">Configuración Mensual</h2>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;" id="modal-desc"></p>
+            
+            <form id="initial-form">
+                <div class="form-group">
+                    <label>Saldo Inicial del Mes</label>
+                    <input type="number" class="form-control" id="init-amount" min="0" step="0.01" required>
+                </div>
+
+                <div id="remanente-options" class="hidden" style="margin-bottom: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <label style="display:block; font-size:0.875rem; font-weight:500; margin-bottom:0.5rem;">Tratamiento del Remanente Anterior (<span id="rem-val"></span>):</label>
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.9rem;">
+                        <label><input type="radio" name="rem-action" value="traspasar" checked> Traspasar saldo al nuevo mes</label>
+                        <label id="opt-ahorro"><input type="radio" name="rem-action" value="ahorro"> Enviar remanente positivo a Ahorro Acumulado</label>
+                        <label><input type="radio" name="rem-action" value="ignorar"> Empezar estrictamente de cero</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Abrir Ciclo Contable</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
